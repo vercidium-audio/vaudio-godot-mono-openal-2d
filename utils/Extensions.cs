@@ -11,7 +11,4 @@ internal static class Extensions
 
     public static vaudio.Vector ToVAudio(Vector2 v) => new(v.X, v.Y);
     public static Vector2 FromVAudio(vaudio.Vector v) => new(v.X, v.Y);
-
-    public static void RegisterDeviceRecreatedCallback(Action callback) => VAAudioBackend.RegisterDeviceRecreatedCallback(callback);
-    public static void RegisterDeviceDestroyedCallback(Action callback) => VAAudioBackend.RegisterDeviceDestroyedCallback(callback);
 }
