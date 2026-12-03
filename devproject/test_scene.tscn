@@ -42,7 +42,7 @@ AbsorptionHF = 0.6
 [node name="Listener" type="Node2D" parent="." unique_id=1674027138]
 position = Vector2(-400, 0)
 script = ExtResource("5_listener")
-AffectsGroupedEAX = false
+AffectsGroupedReverb = false
 OcclusionRayCount = 1024
 OcclusionBounceCount = 8
 PermeationRayCount = 256

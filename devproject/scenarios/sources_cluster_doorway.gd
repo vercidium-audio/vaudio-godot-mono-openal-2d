@@ -2,7 +2,7 @@
 
 extends "res://scenarios/lib/scenario.gd"
 
-# Walks a clustered source out of a group, through a doorway into the listener's half of the room, around the corner and back. It should share the group's muffling and grouped EAX slot while parked with it, leave the cluster once it's through the doorway, and rejoin when it walks back. Run with --listen to hear the transitions
+# Walks a clustered source out of a group, through a doorway into the listener's half of the room, around the corner and back. It should share the group's muffling and grouped reverb slot while parked with it, leave the cluster once it's through the doorway, and rejoin when it walks back. Run with --listen to hear the transitions
 
 const CONCRETE := "concrete"
 const GROUP_SIZE := 3
@@ -90,7 +90,7 @@ func run() -> void:
 	var away := await measure("around the corner", "walker on the listener's side, out of the group's line of sight - its own muffling and reverb")
 	var group_gains := Vector2(VA.muffling_lf(group[0]), VA.muffling_hf(group[0]))
 	check(away != group_gains, "walker muffling (%.4f, %.4f) on the listener's side still matches the group's, so it may still be in the group's cluster" % [away.x, away.y])
-	check(VA.grouped_eax_index(walker) != VA.grouped_eax_index(group[0]), "walker still shares the group's grouped EAX index %d on the listener's side" % VA.grouped_eax_index(walker))
+	check(VA.grouped_reverb_index(walker) != VA.grouped_reverb_index(group[0]), "walker still shares the group's grouped reverb index %d on the listener's side" % VA.grouped_reverb_index(walker))
 
 	for i in range(WALK_PATH.size() - 2, -1, -1):
 		await walk_to(WALK_PATH[i], "walking back to (%d, %d)" % [WALK_PATH[i].x, WALK_PATH[i].y])
@@ -103,15 +103,15 @@ func check_parked(label: String, banner: String) -> void:
 	var expected := Vector2(VA.muffling_lf(group[0]), VA.muffling_hf(group[0]))
 	check(gains == expected, "walker muffling (%.4f, %.4f) %s doesn't match the group's (%.4f, %.4f)" % [gains.x, gains.y, label, expected.x, expected.y])
 
-	var index := VA.grouped_eax_index(group[0])
+	var index := VA.grouped_reverb_index(group[0])
 	check(index >= 0, "the group isn't grouped (%s)" % label)
-	check(VA.grouped_eax_index(walker) == index, "walker grouped EAX index %d %s doesn't match the group's %d" % [VA.grouped_eax_index(walker), label, index])
+	check(VA.grouped_reverb_index(walker) == index, "walker grouped reverb index %d %s doesn't match the group's %d" % [VA.grouped_reverb_index(walker), label, index])
 
 func measure(label: String, banner: String) -> Vector2:
 	await wait_raytraced(SETTLE_PASSES)
 	await step(banner, 1.0)
 	var gains := Vector2(VA.muffling_lf(walker), VA.muffling_hf(walker))
-	print("[devproject] %s -> walker muffling LF %.4f HF %.4f, grouped EAX index %d (group %d)" % [label, gains.x, gains.y, VA.grouped_eax_index(walker), VA.grouped_eax_index(group[0])])
+	print("[devproject] %s -> walker muffling LF %.4f HF %.4f, grouped reverb index %d (group %d)" % [label, gains.x, gains.y, VA.grouped_reverb_index(walker), VA.grouped_reverb_index(group[0])])
 	return gains
 
 func walk_to(target: Vector2, banner: String) -> void:
