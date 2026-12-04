@@ -1,6 +1,6 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "vaudio-godot-mono-openal-2d test project", "vaudio-godot-mono-openal-2d test project.csproj", "{5B0E6A2D-3C8F-4E1A-9D47-2F6B8C1E7A93}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "vaudio-godot-mono-2d test project", "vaudio-godot-mono-2d test project.csproj", "{5B0E6A2D-3C8F-4E1A-9D47-2F6B8C1E7A93}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

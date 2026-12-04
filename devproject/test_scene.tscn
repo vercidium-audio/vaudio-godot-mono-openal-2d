@@ -2,11 +2,11 @@
 
 [ext_resource type="AudioStream" uid="uid://d4fvu80hwmt" path="res://audio/speech.ogg" id="1_speech"]
 [ext_resource type="Script" uid="uid://cooyfx667l076" path="res://test_controller.gd" id="2_controller"]
-[ext_resource type="Script" uid="uid://b147m3xn0gc1e" path="res://addons/vaudio-godot-mono-openal-2d/world/VAWorld.cs" id="3_world"]
-[ext_resource type="Script" uid="uid://be5r7gyrxter0" path="res://addons/vaudio-godot-mono-openal-2d/common/nodes/VACustomMaterial.cs" id="4_custommaterial"]
-[ext_resource type="Script" uid="uid://bmroyop5t2dy4" path="res://addons/vaudio-godot-mono-openal-2d/common/nodes/VAListener.cs" id="5_listener"]
-[ext_resource type="Script" uid="uid://c0c2q7ey6f6t7" path="res://addons/vaudio-godot-mono-openal-2d/common/nodes/VASource.cs" id="6_source"]
-[ext_resource type="Script" uid="uid://dfhto554jmm0g" path="res://addons/vaudio-godot-mono-openal-2d/nodes/VAVisualisation.cs" id="7_visualisation"]
+[ext_resource type="Script" uid="uid://b147m3xn0gc1e" path="res://addons/vaudio-godot-mono-2d/world/VAWorld.cs" id="3_world"]
+[ext_resource type="Script" uid="uid://be5r7gyrxter0" path="res://addons/vaudio-godot-mono-2d/common/nodes/VACustomMaterial.cs" id="4_custommaterial"]
+[ext_resource type="Script" uid="uid://bmroyop5t2dy4" path="res://addons/vaudio-godot-mono-2d/common/nodes/VAListener.cs" id="5_listener"]
+[ext_resource type="Script" uid="uid://c0c2q7ey6f6t7" path="res://addons/vaudio-godot-mono-2d/common/nodes/VASource.cs" id="6_source"]
+[ext_resource type="Script" uid="uid://dfhto554jmm0g" path="res://addons/vaudio-godot-mono-2d/nodes/VAVisualisation.cs" id="7_visualisation"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(40, 360)

@@ -2,7 +2,7 @@
 
 // Human-reviewed
 
-namespace vaudio_godot_mono_openal;
+namespace vaudio_godot_mono;
 
 public partial class VAWorld
 {

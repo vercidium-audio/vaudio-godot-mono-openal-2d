@@ -3,32 +3,32 @@
 @tool
 extends EditorPlugin
 
-const VAEmitter = preload("res://addons/vaudio-godot-mono-openal-2d/common/nodes/VAEmitter.cs")
-const VAListener = preload("res://addons/vaudio-godot-mono-openal-2d/common/nodes/VAListener.cs")
-const VAPlayer = preload("res://addons/vaudio-godot-mono-openal-2d/common/player/VAPlayer.cs")
-const VAPlayer2D = preload("res://addons/vaudio-godot-mono-openal-2d/player/VAPlayer2D.cs")
-const VAStreamSource = preload("res://addons/vaudio-godot-mono-openal-2d/common/nodes/VAStreamSource.cs")
-const VAInputStreamSource = preload("res://addons/vaudio-godot-mono-openal-2d/common/nodes/VAInputStreamSource.cs")
-const VANetworkedStreamSource = preload("res://addons/vaudio-godot-mono-openal-2d/common/nodes/VANetworkedStreamSource.cs")
-const VASource = preload("res://addons/vaudio-godot-mono-openal-2d/common/nodes/VASource.cs")
-const VASourceLeech = preload("res://addons/vaudio-godot-mono-openal-2d/common/nodes/VASourceLeech.cs")
+const VAEmitter = preload("res://addons/vaudio-godot-mono-2d/common/nodes/VAEmitter.cs")
+const VAListener = preload("res://addons/vaudio-godot-mono-2d/common/nodes/VAListener.cs")
+const VAPlayer = preload("res://addons/vaudio-godot-mono-2d/common/player/VAPlayer.cs")
+const VAPlayer2D = preload("res://addons/vaudio-godot-mono-2d/player/VAPlayer2D.cs")
+const VAStreamSource = preload("res://addons/vaudio-godot-mono-2d/common/nodes/VAStreamSource.cs")
+const VAInputStreamSource = preload("res://addons/vaudio-godot-mono-2d/common/nodes/VAInputStreamSource.cs")
+const VANetworkedStreamSource = preload("res://addons/vaudio-godot-mono-2d/common/nodes/VANetworkedStreamSource.cs")
+const VASource = preload("res://addons/vaudio-godot-mono-2d/common/nodes/VASource.cs")
+const VASourceLeech = preload("res://addons/vaudio-godot-mono-2d/common/nodes/VASourceLeech.cs")
 
-const VASourceRelative = preload("res://addons/vaudio-godot-mono-openal-2d/nodes/VASourceRelative.cs")
-const VASourceAmbient = preload("res://addons/vaudio-godot-mono-openal-2d/nodes/VASourceAmbient.cs")
-const VAVisualisation = preload("res://addons/vaudio-godot-mono-openal-2d/nodes/VAVisualisation.cs")
-const VAWorld = preload("res://addons/vaudio-godot-mono-openal-2d/world/VAWorld.cs")
-const VADefaultMaterial = preload("res://addons/vaudio-godot-mono-openal-2d/common/nodes/VADefaultMaterial.cs")
-const VACustomMaterial = preload("res://addons/vaudio-godot-mono-openal-2d/common/nodes/VACustomMaterial.cs")
+const VASourceRelative = preload("res://addons/vaudio-godot-mono-2d/nodes/VASourceRelative.cs")
+const VASourceAmbient = preload("res://addons/vaudio-godot-mono-2d/nodes/VASourceAmbient.cs")
+const VAVisualisation = preload("res://addons/vaudio-godot-mono-2d/nodes/VAVisualisation.cs")
+const VAWorld = preload("res://addons/vaudio-godot-mono-2d/world/VAWorld.cs")
+const VADefaultMaterial = preload("res://addons/vaudio-godot-mono-2d/common/nodes/VADefaultMaterial.cs")
+const VACustomMaterial = preload("res://addons/vaudio-godot-mono-2d/common/nodes/VACustomMaterial.cs")
 
-const VAMaterialInspectorPlugin = preload("res://addons/vaudio-godot-mono-openal-2d/common/editor/VAMaterialInspectorPlugin.gd")
-const VAMaterialPropertiesInspectorPlugin = preload("res://addons/vaudio-godot-mono-openal-2d/common/editor/VAMaterialPropertiesInspectorPlugin.gd")
-const VAConversionContextMenuPlugin = preload("res://addons/vaudio-godot-mono-openal-2d/common/editor/VAConversionContextMenuPlugin.gd")
-const VADebuggerPlugin = preload("res://addons/vaudio-godot-mono-openal-2d/common/editor/VADebuggerPlugin.gd")
-const VADebuggerSingleton = preload("res://addons/vaudio-godot-mono-openal-2d/common/editor/VADebuggerSingleton.gd")
-const VADeviceRefreshInspectorPlugin = preload("res://addons/vaudio-godot-mono-openal-2d/common/editor/VADeviceRefreshInspectorPlugin.gd")
-const VAInspectorTooltipPlugin = preload("res://addons/vaudio-godot-mono-openal-2d/common/editor/VAInspectorTooltipPlugin.gd")
-const VABackendExportPlugin = preload("res://addons/vaudio-godot-mono-openal-2d/common/editor/VABackendExportPlugin.gd")
-const VAProjectSettings = preload("res://addons/vaudio-godot-mono-openal-2d/common/editor/VAProjectSettings.gd")
+const VAMaterialInspectorPlugin = preload("res://addons/vaudio-godot-mono-2d/common/editor/VAMaterialInspectorPlugin.gd")
+const VAMaterialPropertiesInspectorPlugin = preload("res://addons/vaudio-godot-mono-2d/common/editor/VAMaterialPropertiesInspectorPlugin.gd")
+const VAConversionContextMenuPlugin = preload("res://addons/vaudio-godot-mono-2d/common/editor/VAConversionContextMenuPlugin.gd")
+const VADebuggerPlugin = preload("res://addons/vaudio-godot-mono-2d/common/editor/VADebuggerPlugin.gd")
+const VADebuggerSingleton = preload("res://addons/vaudio-godot-mono-2d/common/editor/VADebuggerSingleton.gd")
+const VADeviceRefreshInspectorPlugin = preload("res://addons/vaudio-godot-mono-2d/common/editor/VADeviceRefreshInspectorPlugin.gd")
+const VAInspectorTooltipPlugin = preload("res://addons/vaudio-godot-mono-2d/common/editor/VAInspectorTooltipPlugin.gd")
+const VABackendExportPlugin = preload("res://addons/vaudio-godot-mono-2d/common/editor/VABackendExportPlugin.gd")
+const VAProjectSettings = preload("res://addons/vaudio-godot-mono-2d/common/editor/VAProjectSettings.gd")
 
 var material_inspector_plugin
 var material_properties_inspector_plugin
@@ -42,8 +42,8 @@ var backend_export_plugin
 const DEBUGGER_PLUGIN_SINGLETON_NAME = "VADebuggerPlugin"
 
 func _enter_tree():
-	var icon = preload("res://addons/vaudio-godot-mono-openal-2d/icons/vercidium.svg")
-	var iconPlayer = preload("res://addons/vaudio-godot-mono-openal-2d/icons/vercidium_player.svg")
+	var icon = preload("res://addons/vaudio-godot-mono-2d/icons/vercidium.svg")
+	var iconPlayer = preload("res://addons/vaudio-godot-mono-2d/icons/vercidium_player.svg")
 
 	add_custom_type("VAEmitter", "Node2D", VAEmitter, icon)
 	add_custom_type("VAListener", "Node2D", VAListener, icon)
@@ -97,7 +97,7 @@ func _enter_tree():
 	# Populate the output_device dropdown with the backend's real device list
 	VAWorld.RefreshOutputDeviceList()
 
-	print("[vaudio-godot-mono-openal-2d] Vercidium Audio (vaudio) plugin enabled")
+	print("[vaudio-godot-mono-2d] Vercidium Audio (vaudio) plugin enabled")
 
 func _exit_tree():
 	if ProjectSettings.settings_changed.is_connected(VAProjectSettings.update_backend_visibility):
@@ -155,4 +155,4 @@ func _exit_tree():
 		remove_context_menu_plugin(conversion_context_menu_plugin)
 		conversion_context_menu_plugin = null
 
-	print("Vercidium Audio (vaudio-godot-mono-openal-2d) plugin disabled")
+	print("Vercidium Audio (vaudio-godot-mono-2d) plugin disabled")

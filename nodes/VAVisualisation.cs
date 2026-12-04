@@ -1,6 +1,6 @@
 // Human-reviewed
 
-namespace vaudio_godot_mono_openal;
+namespace vaudio_godot_mono;
 
 /// <summary>
 /// Renders an emitter's <see cref="vaudio.Emitter.VisualisationCallback"/> ray-bounce results as
@@ -188,7 +188,7 @@ public partial class VAVisualisation : Node2D
         if (emitter == null)
         {
             if (GetParent() is not VAEmitter and not VARaytracedSource)
-                LogWarning($"[vaudio-godot-mono-openal-2d] {Name} must be a direct child of a VAEmitter or VASource to render its visualisation rays.");
+                LogWarning($"[vaudio-godot-mono-2d] {Name} must be a direct child of a VAEmitter or VASource to render its visualisation rays.");
 
             return;
         }
