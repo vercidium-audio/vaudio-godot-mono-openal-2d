@@ -1,6 +1,8 @@
-namespace vaudio_godot_mono_openal;
+// Human-created
+
+namespace vaudio_godot_mono;
 
 internal static partial class Logger
 {
-    internal const string Prefix = "[vaudio-godot-mono-openal-2d]";
+    internal const string Prefix = "[vaudio-godot-mono-2d]";
 }
