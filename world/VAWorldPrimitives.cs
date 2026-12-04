@@ -87,10 +87,8 @@ public partial class VAWorld
     void RemovePrimitive(Node node, bool recursive)
     {
         // When a node is removed from the scene, remove it from the raytracing simulation too
-        if (node.HasMeta(PRIMITIVE_META_KEY))
+        if (TakePrimitiveRef(node, out var wrapper))
         {
-            var wrapper = node.GetMeta(PRIMITIVE_META_KEY).As<VAPrimitiveRef>();
-
             // QueueFree() only deletes the watcher at the end of the frame, and the node may still move before then (e.g. RebuildPrimitives), so stop it updating the primitive removed below
             if (wrapper.Watcher != null)
             {
@@ -104,7 +102,6 @@ public partial class VAWorld
             world.RemovePrimitive(wrapper.Primitive);
             ReleaseSharedPolygon(wrapper.SharedGeometry as SharedPolygon);
             wrapper.SharedGeometry = null;
-            node.RemoveMeta(PRIMITIVE_META_KEY);
         }
 
         if (recursive)
@@ -131,7 +128,7 @@ public partial class VAWorld
         Debug.Assert(material != vaudio.MaterialType.Air);
 
         // Skip if it's already been added to the raytracing simulation
-        if (collisionShape.HasMeta(PRIMITIVE_META_KEY))
+        if (HasPrimitive(collisionShape))
         {
             Debug.Assert(false);
             return;
@@ -248,17 +245,17 @@ public partial class VAWorld
 
             wrapper.ConnectChanged(shape, shape is ConvexPolygonShape2D or ConcavePolygonShape2D ? () => RebuildCollisionShapePrimitive(collisionShape) : update);
 
-            collisionShape.SetMeta(PRIMITIVE_META_KEY, wrapper);
+            SetPrimitiveRef(collisionShape, wrapper);
         }
     }
 
     // Polygon points are baked into the shared polygon when it's created, so recreate it from scratch. Every node using this shape gets the Changed signal, the first one invalidates the stale shared polygon and the rest pick up its replacement
     void RebuildCollisionShapePrimitive(CollisionShape2D collisionShape)
     {
-        if (!collisionShape.HasMeta(PRIMITIVE_META_KEY))
+        if (!HasPrimitive(collisionShape))
             return;
 
-        var wrapper = collisionShape.GetMeta(PRIMITIVE_META_KEY).As<VAPrimitiveRef>();
+        var wrapper = GetPrimitiveRef(collisionShape);
         var material = wrapper.Primitive.material;
         InvalidateSharedPolygon(wrapper.SharedGeometry as SharedPolygon);
         RemovePrimitive(collisionShape, false);
@@ -332,7 +329,7 @@ public partial class VAWorld
     {
         Debug.Assert(material != vaudio.MaterialType.Air);
 
-        if (polygon.HasMeta(PRIMITIVE_META_KEY))
+        if (HasPrimitive(polygon))
         {
             Debug.Assert(false);
             return;
@@ -360,7 +357,7 @@ public partial class VAWorld
 
         world.AddPrimitive(prim);
 
-        polygon.SetMeta(PRIMITIVE_META_KEY, AttachWatcher(polygon, prim, () =>
+        SetPrimitiveRef(polygon, AttachWatcher(polygon, prim, () =>
         {
             Decompose(polygon.GlobalTransform, out var updatedPosition, out var updatedRotation, out var updatedScale);
             prim.position = updatedPosition;
@@ -373,7 +370,7 @@ public partial class VAWorld
     {
         Debug.Assert(material != vaudio.MaterialType.Air);
 
-        if (line.HasMeta(PRIMITIVE_META_KEY))
+        if (HasPrimitive(line))
         {
             Debug.Assert(false);
             return;
@@ -402,7 +399,7 @@ public partial class VAWorld
 
         world.AddPrimitive(prim);
 
-        line.SetMeta(PRIMITIVE_META_KEY, AttachWatcher(line, prim, () =>
+        SetPrimitiveRef(line, AttachWatcher(line, prim, () =>
         {
             Decompose(line.GlobalTransform, out var updatedPosition, out var updatedRotation, out var updatedScale);
             prim.position = updatedPosition;
