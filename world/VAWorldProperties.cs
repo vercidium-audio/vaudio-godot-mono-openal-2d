@@ -427,7 +427,7 @@ public partial class VAWorld
 
     float _ReferenceFrequencyLF = 300;
     /// <summary>
-    /// Low-frequency reference (Hz) for air absorption, reverb, and material scattering
+    /// Low-frequency reference (Hz) for air absorption, reverb, material scattering, and muffling (FMOD only)
     /// </summary>
     /// <exception cref="ArgumentException">Thrown if NaN, infinity or &lt;= 0</exception>
     [Export(PropertyHint.Range, "0.0001,1000,1,or_greater")]
@@ -440,12 +440,14 @@ public partial class VAWorld
 
             if (world != null)
                 world.ReferenceFrequencyLF = _ReferenceFrequencyLF;
+
+            VAAudioBackend.ReferenceFrequencyLF = _ReferenceFrequencyLF;
         }
     }
 
     float _ReferenceFrequencyHF = 4000;
     /// <summary>
-    /// High-frequency reference (Hz) for air absorption, reverb, and material scattering
+    /// High-frequency reference (Hz) for air absorption, reverb, material scattering, and muffling (FMOD only)
     /// </summary>
     /// <exception cref="ArgumentException">Thrown if NaN, infinity or &lt;= 0</exception>
     [Export(PropertyHint.Range, "0.0001,20000,1,or_greater")]
@@ -458,6 +460,8 @@ public partial class VAWorld
 
             if (world != null)
                 world.ReferenceFrequencyHF = _ReferenceFrequencyHF;
+
+            VAAudioBackend.ReferenceFrequencyHF = _ReferenceFrequencyHF;
         }
     }
 
