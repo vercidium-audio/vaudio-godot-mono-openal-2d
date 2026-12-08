@@ -2,11 +2,11 @@
 
 [ext_resource type="AudioStream" uid="uid://d4fvu80hwmt" path="res://audio/speech.ogg" id="1_speech"]
 [ext_resource type="Script" uid="uid://cooyfx667l076" path="res://test_controller.gd" id="2_controller"]
-[ext_resource type="Script" uid="uid://b147m3xn0gc1e" path="res://addons/vaudio-godot-mono-openal-2d/world/VAWorld.cs" id="3_world"]
-[ext_resource type="Script" uid="uid://be5r7gyrxter0" path="res://addons/vaudio-godot-mono-openal-2d/common/nodes/VACustomMaterial.cs" id="4_custommaterial"]
-[ext_resource type="Script" uid="uid://bmroyop5t2dy4" path="res://addons/vaudio-godot-mono-openal-2d/common/nodes/VAListener.cs" id="5_listener"]
-[ext_resource type="Script" uid="uid://c0c2q7ey6f6t7" path="res://addons/vaudio-godot-mono-openal-2d/common/nodes/VASource.cs" id="6_source"]
-[ext_resource type="Script" uid="uid://dfhto554jmm0g" path="res://addons/vaudio-godot-mono-openal-2d/nodes/VAVisualisation.cs" id="7_visualisation"]
+[ext_resource type="Script" uid="uid://b147m3xn0gc1e" path="res://addons/vaudio-godot-mono-2d/world/VAWorld.cs" id="3_world"]
+[ext_resource type="Script" uid="uid://be5r7gyrxter0" path="res://addons/vaudio-godot-mono-2d/common/nodes/VACustomMaterial.cs" id="4_custommaterial"]
+[ext_resource type="Script" uid="uid://bmroyop5t2dy4" path="res://addons/vaudio-godot-mono-2d/common/nodes/VAListener.cs" id="5_listener"]
+[ext_resource type="Script" uid="uid://c0c2q7ey6f6t7" path="res://addons/vaudio-godot-mono-2d/common/nodes/VASource.cs" id="6_source"]
+[ext_resource type="Script" uid="uid://dfhto554jmm0g" path="res://addons/vaudio-godot-mono-2d/nodes/VAVisualisation.cs" id="7_visualisation"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(40, 360)
@@ -34,16 +34,15 @@ Size = Vector2(1120, 620)
 MetersPerUnit = 0.1001
 OcclusionRaysLoseEnergyFromWorldBounds = true
 
-[node name="VACustomMaterial" type="Node" parent="VAWorld" unique_id=361924019]
+[node name="Carpet" type="Node" parent="VAWorld" unique_id=361924019]
 script = ExtResource("4_custommaterial")
-MaterialName = "carpet"
 AbsorptionLF = 0.4
 AbsorptionHF = 0.6
 
 [node name="Listener" type="Node2D" parent="." unique_id=1674027138]
 position = Vector2(-400, 0)
 script = ExtResource("5_listener")
-AffectsGroupedEAX = false
+AffectsGroupedReverb = false
 OcclusionRayCount = 1024
 OcclusionBounceCount = 8
 PermeationRayCount = 256

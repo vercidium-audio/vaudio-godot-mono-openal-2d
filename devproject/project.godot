@@ -10,17 +10,17 @@ config_version=5
 
 [application]
 
-config/name="vaudio-godot-mono-openal-2d test project"
+config/name="vaudio-godot-mono-2d test project"
 run/main_scene="res://test_scene.tscn"
 config/features=PackedStringArray("4.7", "C#")
 
 [dotnet]
 
-project/assembly_name="vaudio-godot-mono-openal-2d test project"
+project/assembly_name="vaudio-godot-mono-2d test project"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/vaudio-godot-mono-openal-2d/plugin.cfg")
+enabled=PackedStringArray("res://addons/vaudio-godot-mono-2d/plugin.cfg")
 
 [rendering]
 
